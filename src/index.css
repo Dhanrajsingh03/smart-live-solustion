@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    @apply bg-white font-body text-slate-600 antialiased;
+  }
+  ::selection {
+    @apply bg-cobalt text-white;
+  }
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-orange-500;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-16 lg:py-24;
+  }
+  .h2 {
+    @apply max-w-2xl text-balance font-display text-3xl font-bold leading-tight text-ink sm:text-[2.6rem];
+  }
+  .lead {
+    @apply mt-4 max-w-2xl text-lg;
+  }
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold transition duration-200 active:scale-95;
+  }
+  .btn-lg {
+    @apply min-h-[3.25rem] px-7 text-base;
+  }
+  .btn-blue {
+    @apply bg-cobalt text-white hover:bg-cobalt-dark;
+  }
+  .btn-orange {
+    @apply bg-orange-400 text-ink hover:bg-orange-300;
+  }
+  .btn-line {
+    @apply border border-slate-300 text-ink hover:border-cobalt hover:bg-cobalt hover:text-white;
+  }
+  .btn-added {
+    @apply border border-cobalt bg-blue-50 text-cobalt-dark;
+  }
+  .field {
+    @apply flex flex-col justify-end gap-2 text-sm font-medium;
+  }
+  .field :is(input, select, textarea) {
+    @apply w-full rounded-xl border border-slate-400 bg-white px-4 py-3 text-base font-normal transition-colors hover:border-cobalt;
+  }
+  .hero-wall {
+    background: linear-gradient(#cfdcf5, #f2f5fb);
+  }
+  /* Sizes inside the board follow the width of its screen (cqw) */
+  .board-screen {
+    container-type: inline-size;
+  }
+  .board-side {
+    clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%);
+  }
+  .board-title {
+    font-size: clamp(0.95rem, 5cqw, 1.7rem);
+  }
+  .board-line {
+    margin-top: 1.4cqw;
+    font-size: clamp(0.69rem, 2.9cqw, 1rem);
+    line-height: 1.35;
+  }
+  .board-add {
+    margin-top: 2.6cqw;
+    height: clamp(1.6rem, 7.4cqw, 2.5rem);
+    padding-inline: clamp(0.6rem, 3cqw, 1.1rem);
+    font-size: clamp(0.72rem, 2.8cqw, 0.95rem);
+  }
+  /* On phones the small photos would cover the button; swipe changes the product */
+  @container (max-width: 400px) {
+    .board-thumbs {
+      display: none !important;
+    }
+    .board-cutout {
+      padding-bottom: 4% !important;
+    }
+  }
+  @container (max-width: 270px) {
+    .board-side {
+      width: 54% !important;
+    }
+    .board-line {
+      display: none;
+    }
+  }
+}
+
+/* Motion */
+.board-in {
+  animation: rise 0.9s 0.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.board-screen {
+  animation: power 0.9s 0.7s ease-out backwards;
+}
+.board-info {
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.board-photo {
+  animation: wipe 0.8s cubic-bezier(0.7, 0, 0.2, 1) backwards;
+}
+.board-zoom {
+  animation: settle 5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.showroom-swap {
+  animation: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes wipe {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes power {
+  from {
+    opacity: 0;
+  }
+}
+.hero-ink {
+  animation: ink 0.8s 0.9s ease-in-out backwards;
+}
+@keyframes ink {
+  from {
+    clip-path: inset(-100% 100% -100% 0);
+  }
+  to {
+    clip-path: inset(-100% -5% -100% 0);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
